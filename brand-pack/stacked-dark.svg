@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 166" width="270" height="166" role="img"><title>MiloCinema</title><g transform="translate(83 3)"><defs><mask id="play" maskUnits="userSpaceOnUse" x="16" y="24" width="71" height="56"><path fill="white" d="M16 24h71v56H16z"/><path fill="black" d="M65 48a1.5 1.5 0 0 1 2.3-1.3l12 7.5a1.5 1.5 0 0 1 0 2.6l-12 7.5a1.5 1.5 0 0 1-2.3-1.3Z"/></mask></defs>
+<rect x="4" y="4" width="96" height="96" rx="24" fill="#17132b"/>
+<path d="M19 72V33a4 4 0 0 1 6.6-3.1L50 50l25.4-20.2A4 4 0 0 1 82 33v39a4 4 0 0 1-4 4H62a4 4 0 0 1-4-4V59l-5.7 4.8a3.5 3.5 0 0 1-4.5 0L31 50v22a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4Z" fill="#b7a4ff" mask="url(#play)"/></g><g transform="translate(13 121)" fill="none" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#f4f0ff" d="M3 32V3l12 14L27 3v29M38 12v20m0-29h.01M49 2v30m30-10a10 10 0 1 0-20 0 10 10 0 1 0 20 0"/>
+<path stroke="#b7a4ff" d="M111 7c-3-3-6-4-10-4-9 0-14 6-14 14.5S92 32 101 32c4 0 7-1 10-4m10-16v20m0-29h.01m11 9v20m0-12c1-11 17-11 17 0v12m10-9h18c0-15-19-15-19-1 0 9 10 13 18 7m10-17v20m0-12c0-10 14-11 14 0v12m0-12c0-10 14-11 14 0v12m10-17c4-4 17-5 17 5v12m0-10c-10-3-19 0-17 6 1 6 12 5 17 0"/>
+</g></svg>
