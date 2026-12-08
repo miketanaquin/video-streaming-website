@@ -36,7 +36,7 @@ export function WhereToWatch({ country, listings }: { country?: string; listings
         {provider.logo_path && <Artwork src={movieImage(provider.logo_path, "w185")} />}{provider.provider_name}
       </li>)}</ul>
     </div>)}</div>}
-    {link && <a className="external-text" href={link}>See watch options on TMDB</a>}
-    <p className="watch-attribution muted">Availability data from <a href="https://www.justwatch.com/">JustWatch</a>.</p>
+    {link && <a className="external-text" href={link} target="_blank" rel="noopener">See watch options on TMDB</a>}
+    <p className="watch-attribution muted">Availability data from <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>.</p>
   </section>;
 }

@@ -91,7 +91,7 @@ async function ReviewsSection({ id }: { id: number }) {
       <ul className="review-list">{value.slice(0, 4).map(review => <li key={review.id}>
         <MovieReviewCard review={review} />
       </li>)}</ul>
-      <a className="external-text" href={`https://www.themoviedb.org/movie/${id}/reviews`}>More reviews on TMDB</a>
+      <a className="external-text" href={`https://www.themoviedb.org/movie/${id}/reviews`} target="_blank" rel="noopener">More reviews on TMDB</a>
     </> : <p className="muted">Reviews couldn’t load.</p>}
   </section>;
 }

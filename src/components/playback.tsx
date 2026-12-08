@@ -12,7 +12,7 @@ function YouTubeFrame({ id, title }: { id: string; title: string }) {
 function TrailerVideo({ id, title }: { id: string; title: string }) {
   return <>
     <div className="screen"><YouTubeFrame id={id} title={title + " trailer"} /></div>
-    <a className="external-text" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noreferrer">Open on YouTube <ExternalLink size={15} /></a>
+    <a className="external-text" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">Open on YouTube <ExternalLink size={15} /></a>
   </>;
 }
 

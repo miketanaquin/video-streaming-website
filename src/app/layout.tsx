@@ -27,7 +27,10 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
       <footer className="site-footer">
         <div className="shell footer-inner">
           <Link href="/" aria-label="MiloCinema home"><Image src="/brand/horizontal-dark.svg" width={145} height={35} alt="MiloCinema" /></Link>
-          <p>An independent movie and TV discovery project.</p>
+          <div className="footer-copy">
+            <p>An independent movie and TV discovery project.</p>
+            <p className="footer-developer">Developed by <a href="https://miketanaquin.netlify.app/" target="_blank" rel="noopener">Mike Tanaquin</a></p>
+          </div>
           <Link href="/credits">Credits</Link>
         </div>
       </footer>
