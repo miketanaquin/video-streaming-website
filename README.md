@@ -13,7 +13,7 @@ npm run dev
 
 Open http://localhost:3000. The token stays on the server. The catalog displays an unavailable message if TMDB cannot be reached or the token is missing or invalid. Restart the dev server after updating the token.
 
-Where to Watch and Upcoming use the visitor's country from Vercel. On localhost, set `WATCH_REGION_DEV_FALLBACK=PH` in `.env.local` to preview Philippine listings, or use another two-letter country code. Restart `npm run dev` after changing it.
+Where to Watch and Upcoming use the visitor's country from Netlify or Vercel. On localhost, set `WATCH_REGION_DEV_FALLBACK=PH` in `.env.local` to preview Philippine listings, or use another two-letter country code. Restart `npm run dev` after changing it.
 
 ## Check and deploy
 

@@ -254,7 +254,7 @@ main { min-height: 73vh; }
 .credit-person small { color: var(--muted); font-size: .82rem; }
 .filmography-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .season-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
-.compact-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding: .42rem .55rem; height: 100%; border: 1px solid var(--border); border-radius: 9px; background: #ffffff07; }
+.compact-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding: .42rem .55rem; height: 100%; border-radius: 9px;}
 .compact-card:hover { background: #b7a4ff17; border-color: #b7a4ff55; }
 .compact-card strong, .compact-card small { display: block; overflow-wrap: anywhere; }
 .compact-card small { color: var(--muted); font-size: .82rem; }
