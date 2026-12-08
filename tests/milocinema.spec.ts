@@ -264,7 +264,7 @@ test("home shows the TMDB Top Rated order and default Upcoming releases", async 
 test("Upcoming distinguishes an empty region from an outage and rejects malformed regions", async ({ page, request }) => {
   const invalid = await request.get("/api/movies/upcoming?region=PHL");
   expect(invalid.status()).toBe(400);
-  const regional = await request.get("/api/movies/upcoming?region=ph", { headers: { "x-vercel-ip-country": "US" } });
+  const regional = await request.get("/api/movies/upcoming?region=ph", { headers: { "x-country": "US" } });
   expect(regional.status()).toBe(200);
   expect(await regional.json()).toMatchObject({ movies: [{ id: 800003 }], source: "live", region: "PH" });
   const outage = await request.get("/api/movies/upcoming?region=CA");
@@ -272,27 +272,27 @@ test("Upcoming distinguishes an empty region from an outage and rejects malforme
 
   const upcoming = page.getByRole("region", { name: "Upcoming" });
 
-  async function changeRegion(region: string) {
-    await page.setExtraHTTPHeaders({ "x-vercel-ip-country": region });
+  async function changeRegion(headers: Record<string, string>) {
+    await page.setExtraHTTPHeaders(headers);
     const response = page.waitForResponse(result => result.url().endsWith("/api/movies/upcoming"));
     await page.goto("/");
     return response;
   }
 
-  const empty = await changeRegion("US");
+  const empty = await changeRegion({ "x-vercel-ip-country": "US" });
   expect(empty.headers()["cache-control"]).toBe("private, no-store");
   expect(await empty.json()).toMatchObject({ movies: [], source: "live", region: "US" });
   await expect(upcoming).toHaveCount(0);
 
-  const philippines = await changeRegion("PH");
+  const philippines = await changeRegion({ "x-country": "PH", "x-vercel-ip-country": "US" });
   expect(await philippines.json()).toMatchObject({ movies: [{ id: 800003 }], region: "PH" });
   await expect(upcoming.getByText("Theatrical releases · Philippines")).toBeVisible();
   await expect(upcoming.getByRole("link", { name: /Fixture Philippine Upcoming/ })).toBeVisible();
 
-  await changeRegion("CA");
+  await changeRegion({ "x-country": "CA" });
   await expect(upcoming.getByText("Upcoming movies couldn’t load.")).toBeVisible();
 
-  const unknown = await changeRegion("PHL");
+  const unknown = await changeRegion({ "x-country": "PHL", "x-nf-geo": "invalid!" });
   expect(await unknown.json()).toMatchObject({ movies: [{ id: 800002 }], region: null });
   await expect(upcoming.getByRole("link", { name: /Fixture Default Upcoming/ })).toBeVisible();
 });
@@ -545,7 +545,7 @@ test("movie details include credits, collections, reviews and recommendations", 
 
 test("movie and TV providers use the request country and distinguish missing data", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("milocinema:watch-region", "US"));
-  await page.setExtraHTTPHeaders({ "x-vercel-ip-country": "ph" });
+  await page.setExtraHTTPHeaders({ "x-country": "ph" });
   await page.goto("/movie/693134");
   const watch = page.getByRole("region", { name: "Where to Watch" });
   await expect(watch.getByText("Philippines", { exact: true })).toBeVisible();
@@ -562,10 +562,18 @@ test("movie and TV providers use the request country and distinguish missing dat
 
   await page.goto("/tv/693134");
   await expect(page.locator(".title-sections h2")).toHaveText(["Cast and crew", "Where to Watch", "Seasons"]);
+  await expect(watch.getByText("Philippines", { exact: true })).toBeVisible();
   await expect(watch.getByText("Fixture Streaming")).toBeVisible();
   await expect(page.getByRole("link", { name: "View film collection" })).toHaveCount(0);
 
-  await page.setExtraHTTPHeaders({ "x-vercel-ip-country": "US" });
+  const netlifyGeo = Buffer.from(JSON.stringify({ country: { code: "PH" } })).toString("base64");
+  await page.setExtraHTTPHeaders({ "x-country": "ZZ", "x-nf-geo": netlifyGeo, "x-vercel-ip-country": "US" });
+  await page.reload();
+  await expect(watch.getByText("Philippines", { exact: true })).toBeVisible();
+  await expect(watch.getByText("Fixture Streaming")).toBeVisible();
+
+  const malformedGeo = Buffer.from(JSON.stringify({ country: { code: 123 } })).toString("base64");
+  await page.setExtraHTTPHeaders({ "x-nf-geo": malformedGeo, "x-vercel-ip-country": "US" });
   await page.reload();
   await expect(watch.getByText("United States", { exact: true })).toBeVisible();
   await expect(watch.getByText("No watch options are listed for this country.")).toBeVisible();
