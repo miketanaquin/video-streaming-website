@@ -1,0 +1,7 @@
+[build]
+  # The Next.js app lives at the repository root. Setting base explicitly
+  # overrides any stale "Base directory" value from the Netlify UI.
+  base = "/"
+  # Install dependencies when the build environment hasn't already done so.
+  command = "[ -x node_modules/.bin/next ] || npm ci --no-audit --no-fund; npm run build"
+  publish = ".next"
