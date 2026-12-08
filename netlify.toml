@@ -1,0 +1,7 @@
+[build]
+  # The app lives at the repository root. This overrides the dashboard
+  # "Base directory" setting, which points at a non-existent subfolder.
+  base = "."
+  # Install dependencies if they are missing (e.g. CLI deploys from a fresh checkout).
+  command = "(test -x node_modules/.bin/next || npm ci --no-audit --no-fund) && npm run build"
+  publish = ".next"
